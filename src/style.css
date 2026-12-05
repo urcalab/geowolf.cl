@@ -9,3 +9,9 @@
   --font-logo: "Fugaz One";
   --font-sans: "Lexend", sans-serif;
 }
+
+/* Desplazamiento suave a las anclas, compensando la barra de navegación fija */
+html {
+  scroll-behavior: smooth;
+  scroll-padding-top: 5rem;
+}

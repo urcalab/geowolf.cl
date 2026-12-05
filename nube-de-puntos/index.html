@@ -1,0 +1,403 @@
+<!doctype html>
+<html lang="es">
+
+<head>
+  <meta charset="UTF-8" />
+  <link rel="icon" type="image/png" href="/icon.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Escaneo láser 3D y nube de puntos | GEOWOLF</title>
+  <meta name="description" content="Levantamientos con escáner láser 3D, nubes de puntos, modelos As-Built y control dimensional para minería e industria. Caso real: feeders de Minera Gold Fields." />
+  <meta name="robots" content="index, follow" />
+  <link rel="canonical" href="https://geowolf.cl/nube-de-puntos/" />
+
+  <!-- Open Graph -->
+  <meta property="og:title" content="Escaneo láser 3D y nube de puntos | GEOWOLF" />
+  <meta property="og:description" content="Levantamientos con escáner láser 3D, nubes de puntos, modelos As-Built y control dimensional para minería e industria. Caso real: feeders de Minera Gold Fields." />
+  <meta property="og:image" content="https://geowolf.cl/og.png" />
+  <meta property="og:image:width" content="1200" />
+  <meta property="og:image:height" content="630" />
+  <meta property="og:type" content="website" />
+  <meta property="og:url" content="https://geowolf.cl/nube-de-puntos/" />
+  <meta property="og:site_name" content="GEOWOLF" />
+  <meta property="og:locale" content="es_CL" />
+  <meta name="twitter:card" content="summary_large_image" />
+
+  <link href="/src/style.css" rel="stylesheet">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Fugaz+One&family=Lexend:wght@300;400;500;600;700&display=swap"
+    rel="stylesheet">
+</head>
+
+<body class="bg-ghost-white font-sans text-gunmetal">
+  <!-- Navigation -->
+  <nav class="fixed top-0 w-full z-50 bg-white/95 backdrop-blur-sm border-b border-gray-200">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="flex justify-between items-center h-16">
+        <a href="/" class="text-2xl font-logo text-gunmetal" aria-label="GEOWOLF, inicio">GEO<span class="text-outrageous-orange">WOLF</span></a>
+        <div class="hidden md:flex items-center gap-1">
+          <a href="/" class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gunmetal hover:text-outrageous-orange">Inicio</a>
+          <a href="/nube-de-puntos/" class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-outrageous-orange" aria-current="page">Nube de puntos</a>
+          <a href="/puertos/" class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gunmetal hover:text-outrageous-orange">Puertos</a>
+          <a href="/#casos" class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gunmetal hover:text-outrageous-orange">Casos</a>
+          <a href="/#clientes" class="px-3 py-2 rounded-md text-sm font-medium transition-colors text-gunmetal hover:text-outrageous-orange">Clientes</a>
+          <a href="/#contacto" class="ml-3 bg-outrageous-orange hover:bg-red-500 text-white px-4 py-2 rounded-lg text-sm font-semibold transition-colors">Contacto</a>
+        </div>
+        <button id="mobile-menu-button" class="md:hidden text-gunmetal hover:text-outrageous-orange" aria-label="Abrir menú" aria-expanded="false" aria-controls="mobile-menu">
+          <svg class="h-6 w-6" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+            <path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16" />
+          </svg>
+        </button>
+      </div>
+    </div>
+    <!-- Mobile menu -->
+    <div id="mobile-menu" class="hidden md:hidden bg-white border-t border-gray-200">
+      <div class="px-2 pt-2 pb-3 space-y-1 sm:px-3">
+        <a href="/" class="block px-3 py-2 rounded-md text-base font-medium text-gunmetal hover:text-outrageous-orange">Inicio</a>
+        <a href="/nube-de-puntos/" class="block px-3 py-2 rounded-md text-base font-medium text-outrageous-orange">Nube de puntos</a>
+        <a href="/puertos/" class="block px-3 py-2 rounded-md text-base font-medium text-gunmetal hover:text-outrageous-orange">Puertos</a>
+        <a href="/#casos" class="block px-3 py-2 rounded-md text-base font-medium text-gunmetal hover:text-outrageous-orange">Casos</a>
+        <a href="/#clientes" class="block px-3 py-2 rounded-md text-base font-medium text-gunmetal hover:text-outrageous-orange">Clientes</a>
+        <a href="/#contacto" class="block px-3 py-2 rounded-md text-base font-semibold text-outrageous-orange">Contacto</a>
+      </div>
+    </div>
+  </nav>
+
+  <main>
+    <!-- Hero -->
+    <section class="relative bg-gunmetal overflow-hidden pt-28 pb-16 lg:pt-36 lg:pb-24">
+      <svg class="absolute inset-0 w-full h-full opacity-10" aria-hidden="true">
+        <defs>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#f4694d" stroke-width="0.5" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid)" />
+      </svg>
+      <div class="relative max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-12 items-center">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-widest text-outrageous-orange mb-3">Escaneo láser 3D · Nube de puntos</p>
+          <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold text-white leading-tight mb-6">Tu activo industrial, medido completo y al milímetro</h1>
+          <p class="text-lg sm:text-xl text-gray-300 mb-8 max-w-xl">Levantamientos 3D, control dimensional y modelos As-Built para minería e industria.</p>
+          <div class="flex flex-col sm:flex-row gap-4">
+            <a href="/#contacto" class="bg-outrageous-orange hover:bg-red-500 text-white px-8 py-4 rounded-xl font-semibold text-lg text-center transition-colors">Solicitar visita técnica</a>
+            <a href="#caso" class="border-2 border-white text-white hover:bg-white hover:text-gunmetal px-8 py-4 rounded-xl font-semibold text-lg text-center transition-all">Ver caso real</a>
+          </div>
+        </div>
+        <figure>
+          <img src="/img/nube-feeder.webp" alt="Nube de puntos de un feeder minero capturada con escáner láser 3D" width="994" height="640" fetchpriority="high" class="w-full h-auto">
+          <figcaption class="text-xs text-gray-400 text-right mt-3">Nube de puntos real · Feeder, Minera Gold Fields (2026)</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <!-- Desafío -->
+    <section class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-14 items-start">
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-widest text-outrageous-orange mb-3">El desafío</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gunmetal leading-tight mb-6">Medir con puntos aislados deja zonas ciegas</h2>
+          <p class="text-lg text-gray-600 mb-4">En plantas mineras e industriales, cada decisión de montaje, mantención o ampliación depende de la geometría real de los equipos.</p>
+          <p class="text-lg text-gray-600 mb-8">La topografía convencional mide puntos aislados: <strong class="text-gunmetal">lo que queda entre ellos es una suposición.</strong></p>
+          <div class="grid grid-cols-2 gap-4">
+            <figure class="bg-ghost-white rounded-2xl p-4 border border-gray-200">
+              <img src="/img/nube-feeder-puntos-aislados.webp" alt="Representación de un equipo medido solo con puntos aislados" width="900" height="579" loading="lazy" class="w-full h-40 object-contain">
+              <figcaption class="text-sm text-gray-500 text-center mt-3">Topografía convencional: puntos aislados</figcaption>
+            </figure>
+            <figure class="bg-ghost-white rounded-2xl p-4 border border-gray-200">
+              <img src="/img/nube-feeder.webp" alt="El mismo equipo capturado completo con escáner láser 3D" width="994" height="640" loading="lazy" class="w-full h-40 object-contain">
+              <figcaption class="text-sm font-semibold text-gunmetal text-center mt-3">Escaneo láser 3D: el equipo completo</figcaption>
+            </figure>
+          </div>
+        </div>
+        <div class="bg-ghost-white rounded-3xl p-8 border border-gray-200 space-y-8">
+            <div class="flex gap-4">
+              <span class="w-11 h-11 shrink-0 rounded-xl bg-outrageous-orange text-white inline-flex items-center justify-center"><svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg></span>
+              <div>
+                <h3 class="font-semibold text-lg text-gunmetal">Desviaciones que no se ven</h3>
+                <p class="text-gray-600 leading-relaxed">Desalineaciones y deformaciones que solo aparecen cuando el equipo ya falló.</p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <span class="w-11 h-11 shrink-0 rounded-xl bg-outrageous-orange text-white inline-flex items-center justify-center"><svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <polyline points="12 6 12 12 16 14" /></svg></span>
+              <div>
+                <h3 class="font-semibold text-lg text-gunmetal">Paradas de planta más largas</h3>
+                <p class="text-gray-600 leading-relaxed">Mediciones repetidas y visitas extra a terreno alargan cada detención.</p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <span class="w-11 h-11 shrink-0 rounded-xl bg-outrageous-orange text-white inline-flex items-center justify-center"><svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M10 10V5a1 1 0 0 1 1-1h2a1 1 0 0 1 1 1v5" /> <path d="M14 6a6 6 0 0 1 6 6v3" /> <path d="M4 15v-3a6 6 0 0 1 6-6" /> <rect x="2" y="15" width="20" height="4" rx="1" /></svg></span>
+              <div>
+                <h3 class="font-semibold text-lg text-gunmetal">Personal expuesto</h3>
+                <p class="text-gray-600 leading-relaxed">Tomar cada medida obliga a entrar a zonas de riesgo, cerca de equipos en operación.</p>
+              </div>
+            </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Solución -->
+    <section class="py-20 bg-gunmetal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid lg:grid-cols-2 gap-14 items-center">
+        <figure>
+          <img src="/img/escaner-leica-terreno.jpg" alt="Escáner láser Leica sobre trípode junto a un feeder en una planta minera" width="637" height="477" loading="lazy" class="w-full h-auto rounded-3xl">
+          <figcaption class="text-xs text-gray-400 mt-3">Escáner láser Leica en terreno · Minera Gold Fields</figcaption>
+        </figure>
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-widest text-outrageous-orange mb-3">La solución</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white leading-tight mb-6">Una copia digital exacta de tu activo</h2>
+          <p class="text-lg text-gray-300 mb-8">El escáner láser 3D registra millones de puntos desde varias estaciones. Al unirlas obtenemos una nube de puntos: una réplica medible del equipo y su entorno.</p>
+          <dl class="divide-y divide-white/10 border-y border-white/10">
+            <div class="py-4 grid grid-cols-3 gap-4"><dt class="text-outrageous-orange font-semibold text-lg">Milimétrica</dt><dd class="col-span-2 text-gray-300">Precisión instrumental del orden del milímetro.</dd></div>
+            <div class="py-4 grid grid-cols-3 gap-4"><dt class="text-outrageous-orange font-semibold text-lg">Completa</dt><dd class="col-span-2 text-gray-300">Múltiples estaciones para cubrir todo el equipo, sin zonas de sombra.</dd></div>
+            <div class="py-4 grid grid-cols-3 gap-4"><dt class="text-outrageous-orange font-semibold text-lg">Re-medible</dt><dd class="col-span-2 text-gray-300">Nuevas medidas desde la oficina, sin volver a terreno.</dd></div>
+          </dl>
+        </div>
+      </div>
+    </section>
+
+    <!-- Servicios -->
+    <section class="py-20 bg-ghost-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <p class="text-sm font-semibold uppercase tracking-widest text-outrageous-orange mb-3">Servicios</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gunmetal leading-tight ">Qué resolvemos con una nube de puntos</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+          <div class="bg-white rounded-2xl p-7 border border-gray-200 hover:border-outrageous-orange hover:shadow-xl transition-all">
+            <span class="w-12 h-12 shrink-0 rounded-xl bg-outrageous-orange text-white inline-flex items-center justify-center"><svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /></svg></span>
+            <h3 class="text-xl font-semibold text-gunmetal mt-5 mb-2">Levantamiento As-Built</h3>
+            <p class="text-gray-600 leading-relaxed">Registro 3D de plantas e instalaciones existentes, tal como están construidas.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-7 border border-gray-200 hover:border-outrageous-orange hover:shadow-xl transition-all">
+            <span class="w-12 h-12 shrink-0 rounded-xl bg-outrageous-orange text-white inline-flex items-center justify-center"><svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21.3 15.3a2.4 2.4 0 0 1 0 3.4l-2.6 2.6a2.4 2.4 0 0 1-3.4 0L2.7 8.7a2.41 2.41 0 0 1 0-3.4l2.6-2.6a2.41 2.41 0 0 1 3.4 0Z" /> <path d="m14.5 12.5 2-2" /> <path d="m11.5 9.5 2-2" /> <path d="m8.5 6.5 2-2" /> <path d="m17.5 15.5 2-2" /></svg></span>
+            <h3 class="text-xl font-semibold text-gunmetal mt-5 mb-2">Control dimensional</h3>
+            <p class="text-gray-600 leading-relaxed">Comparación CAD vs. realidad para detectar desviaciones en el montaje de componentes críticos.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-7 border border-gray-200 hover:border-outrageous-orange hover:shadow-xl transition-all">
+            <span class="w-12 h-12 shrink-0 rounded-xl bg-outrageous-orange text-white inline-flex items-center justify-center"><svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /> <path d="m3.3 7 8.7 5 8.7-5" /> <path d="M12 22V12" /></svg></span>
+            <h3 class="text-xl font-semibold text-gunmetal mt-5 mb-2">Ingeniería reversa y modelado 3D</h3>
+            <p class="text-gray-600 leading-relaxed">Reconstrucción digital de piezas y estructuras para rediseño, fabricación o reemplazo.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-7 border border-gray-200 hover:border-outrageous-orange hover:shadow-xl transition-all">
+            <span class="w-12 h-12 shrink-0 rounded-xl bg-outrageous-orange text-white inline-flex items-center justify-center"><svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m18 8 4 4-4 4" /> <path d="M2 12h20" /> <path d="m6 8-4 4 4 4" /></svg></span>
+            <h3 class="text-xl font-semibold text-gunmetal mt-5 mb-2">Alineación y nivelación</h3>
+            <p class="text-gray-600 leading-relaxed">Verificación de nivelación de bases, paralelismo y alineación de equipos.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-7 border border-gray-200 hover:border-outrageous-orange hover:shadow-xl transition-all">
+            <span class="w-12 h-12 shrink-0 rounded-xl bg-outrageous-orange text-white inline-flex items-center justify-center"><svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M22 12h-2.48a2 2 0 0 0-1.93 1.46l-2.35 8.36a.25.25 0 0 1-.48 0L9.24 2.18a.25.25 0 0 0-.48 0l-2.35 8.36A2 2 0 0 1 4.49 12H2" /></svg></span>
+            <h3 class="text-xl font-semibold text-gunmetal mt-5 mb-2">Monitoreo de deformaciones</h3>
+            <p class="text-gray-600 leading-relaxed">Campañas periódicas que comparan estados y detectan movimientos milimétricos.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-7 border border-gray-200 hover:border-outrageous-orange hover:shadow-xl transition-all">
+            <span class="w-12 h-12 shrink-0 rounded-xl bg-outrageous-orange text-white inline-flex items-center justify-center"><svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m8 3 4 8 5-5 5 15H2L8 3z" /></svg></span>
+            <h3 class="text-xl font-semibold text-gunmetal mt-5 mb-2">Volúmenes y superficies</h3>
+            <p class="text-gray-600 leading-relaxed">Cálculo de acopios y movimientos de tierra con escáner y fotogrametría con dron.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Metodología -->
+    <section class="py-20 bg-gunmetal">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <p class="text-sm font-semibold uppercase tracking-widest text-outrageous-orange mb-3">Metodología</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-white leading-tight ">De la visita a terreno al informe técnico</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-10">
+          <div class="relative">
+            <span class="w-14 h-14 shrink-0 rounded-xl bg-outrageous-orange text-white inline-flex items-center justify-center"><svg class="w-7 h-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect width="8" height="4" x="8" y="2" rx="1" ry="1" /> <path d="M16 4h2a2 2 0 0 1 2 2v14a2 2 0 0 1-2 2H6a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2h2" /> <path d="M12 11h4" /> <path d="M12 16h4" /> <path d="M8 11h.01" /> <path d="M8 16h.01" /></svg></span>
+            <p class="text-sm font-bold text-outrageous-orange mt-5">01</p>
+            <h3 class="text-xl font-semibold text-white mt-1 mb-2">Planificación</h3>
+            <p class="text-gray-300 leading-relaxed">Reconocimiento del área y diseño de estaciones de escaneo para cubrir todo el equipo.</p>
+          </div>
+          <div class="relative">
+            <span class="w-14 h-14 shrink-0 rounded-xl bg-outrageous-orange text-white inline-flex items-center justify-center"><svg class="w-7 h-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M7 12h10" /></svg></span>
+            <p class="text-sm font-bold text-outrageous-orange mt-5">02</p>
+            <h3 class="text-xl font-semibold text-white mt-1 mb-2">Captura en terreno</h3>
+            <p class="text-gray-300 leading-relaxed">Escaneo láser terrestre y nivelación geométrica, con control de registro en terreno.</p>
+          </div>
+          <div class="relative">
+            <span class="w-14 h-14 shrink-0 rounded-xl bg-outrageous-orange text-white inline-flex items-center justify-center"><svg class="w-7 h-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m12.83 2.18a2 2 0 0 0-1.66 0L2.6 6.08a1 1 0 0 0 0 1.83l8.58 3.91a2 2 0 0 0 1.66 0l8.58-3.9a1 1 0 0 0 0-1.83Z" /> <path d="m22 17.65-9.17 4.16a2 2 0 0 1-1.66 0L2 17.65" /> <path d="m22 12.65-9.17 4.16a2 2 0 0 1-1.66 0L2 12.65" /></svg></span>
+            <p class="text-sm font-bold text-outrageous-orange mt-5">03</p>
+            <h3 class="text-xl font-semibold text-white mt-1 mb-2">Procesamiento</h3>
+            <p class="text-gray-300 leading-relaxed">Registro, limpieza de ruido y consolidación en una nube única alineada a un sistema de coordenadas.</p>
+          </div>
+          <div class="relative">
+            <span class="w-14 h-14 shrink-0 rounded-xl bg-outrageous-orange text-white inline-flex items-center justify-center"><svg class="w-7 h-7" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="m9 15 2 2 4-4" /></svg></span>
+            <p class="text-sm font-bold text-outrageous-orange mt-5">04</p>
+            <h3 class="text-xl font-semibold text-white mt-1 mb-2">Análisis e informe</h3>
+            <p class="text-gray-300 leading-relaxed">Geometría de referencia, desviaciones contra tolerancias y recomendaciones técnicas.</p>
+          </div>
+        </div>
+        <p class="mt-12 bg-white/5 border border-white/10 rounded-xl px-6 py-4 text-gray-300"><strong class="text-white">Software de procesamiento:</strong> Leica Cyclone 360 · Leica Cyclone 3DR · modelamiento 3D y análisis dimensional</p>
+      </div>
+    </section>
+
+    <!-- Caso real -->
+    <section id="caso" class="py-20 bg-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <p class="text-sm font-semibold uppercase tracking-widest text-outrageous-orange mb-3">Caso real</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gunmetal leading-tight ">Feeders 001 y 002 · Minera Gold Fields</h2>
+        </div>
+        <div class="grid lg:grid-cols-5 gap-10 items-start">
+          <div class="lg:col-span-2 space-y-8">
+            <div class="flex gap-4">
+              <span class="w-11 h-11 shrink-0 rounded-xl bg-outrageous-orange text-white inline-flex items-center justify-center"><svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 10c0 4.993-5.539 10.193-7.399 11.799a1 1 0 0 1-1.202 0C9.539 20.193 4 14.993 4 10a8 8 0 0 1 16 0" /> <circle cx="12" cy="10" r="3" /></svg></span>
+              <div>
+                <h3 class="font-semibold text-lg text-gunmetal">Dónde y cuándo</h3>
+                <p class="text-gray-600 leading-relaxed">Región de Atacama, ~180 km al noreste de Diego de Almagro. Febrero de 2026.</p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <span class="w-11 h-11 shrink-0 rounded-xl bg-outrageous-orange text-white inline-flex items-center justify-center"><svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="12" cy="12" r="10" /> <line x1="22" x2="18" y1="12" y2="12" /> <line x1="6" x2="2" y1="12" y2="12" /> <line x1="12" x2="12" y1="6" y2="2" /> <line x1="12" x2="12" y1="22" y2="18" /></svg></span>
+              <div>
+                <h3 class="font-semibold text-lg text-gunmetal">Objetivo</h3>
+                <p class="text-gray-600 leading-relaxed">Evaluar la condición geométrica de dos alimentadores y verificar su alineación y nivelación para mantención.</p>
+              </div>
+            </div>
+            <div class="flex gap-4">
+              <span class="w-11 h-11 shrink-0 rounded-xl bg-outrageous-orange text-white inline-flex items-center justify-center"><svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 7V5a2 2 0 0 1 2-2h2" /> <path d="M17 3h2a2 2 0 0 1 2 2v2" /> <path d="M21 17v2a2 2 0 0 1-2 2h-2" /> <path d="M7 21H5a2 2 0 0 1-2-2v-2" /> <path d="M7 12h10" /></svg></span>
+              <div>
+                <h3 class="font-semibold text-lg text-gunmetal">Método</h3>
+                <p class="text-gray-600 leading-relaxed">Escaneo láser terrestre en múltiples estaciones y nivelación geométrica de las vigas soporte.</p>
+              </div>
+            </div>
+            <figure>
+              <img src="/img/feeder-terreno.jpg" alt="Feeder en la planta de Minera Gold Fields durante el levantamiento" width="639" height="479" loading="lazy" class="w-full h-auto rounded-2xl">
+              <figcaption class="text-xs text-gray-500 mt-2">Trabajo en terreno · Feeders, Minera Gold Fields (2026)</figcaption>
+            </figure>
+          </div>
+          <div class="lg:col-span-3 bg-gunmetal rounded-3xl p-6">
+            <img src="/img/feeder-nube-isometrica.webp" alt="Vista isométrica de la nube de puntos de los feeders" width="835" height="630" loading="lazy" class="w-full h-auto">
+            <div class="grid grid-cols-2 gap-4 mt-4">
+              <figure><img src="/img/feeder-nube-lateral.webp" alt="Vista lateral de la nube de puntos del feeder" width="1000" height="384" loading="lazy" class="w-full h-auto"><figcaption class="text-xs text-gray-400 text-center mt-2">Vista lateral</figcaption></figure>
+              <figure><img src="/img/feeder-nube-planta.webp" alt="Vista en planta de la nube de puntos del feeder" width="1000" height="456" loading="lazy" class="w-full h-auto"><figcaption class="text-xs text-gray-400 text-center mt-2">Vista en planta</figcaption></figure>
+            </div>
+          </div>
+        </div>
+        <div class="grid lg:grid-cols-2 gap-8 mt-14">
+          <div class="bg-ghost-white rounded-3xl p-8 border border-gray-200">
+            <h3 class="text-xl font-semibold mb-6">Criterio de interpretación de desviaciones</h3>
+            <ul class="space-y-4">
+              <li class="flex items-center gap-4"><span class="w-28 shrink-0 text-center text-white font-bold rounded-full py-1.5 bg-[#4f7cc9]">0 – 3 mm</span><span class="text-gray-700">Dentro de la precisión instrumental</span></li>
+              <li class="flex items-center gap-4"><span class="w-28 shrink-0 text-center text-white font-bold rounded-full py-1.5 bg-[#e8a33d]">3 – 6 mm</span><span class="text-gray-700">Variación leve: monitorear</span></li>
+              <li class="flex items-center gap-4"><span class="w-28 shrink-0 text-center text-white font-bold rounded-full py-1.5 bg-outrageous-orange">> 6 mm</span><span class="text-gray-700">Variación significativa: evaluar condición estructural</span></li>
+            </ul>
+            <p class="text-xs text-gray-500 mt-6">Fuente: Informe técnico N°002, levantamiento topográfico Feeder 001 y 002 (febrero 2026).</p>
+          </div>
+          <div class="bg-gunmetal rounded-3xl p-8">
+            <p class="text-sm font-semibold uppercase tracking-widest text-outrageous-orange mb-6">Conclusiones</p>
+            <ul class="space-y-5">
+              <li class="flex gap-4 text-white text-lg"><span class="w-9 h-9 shrink-0 rounded-xl bg-outrageous-orange text-white inline-flex items-center justify-center"><svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg></span><span>Modelo tridimensional confiable de ambos equipos.</span></li>
+              <li class="flex gap-4 text-white text-lg"><span class="w-9 h-9 shrink-0 rounded-xl bg-outrageous-orange text-white inline-flex items-center justify-center"><svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg></span><span>Diferencias detectadas dentro de las tolerancias operacionales.</span></li>
+              <li class="flex gap-4 text-white text-lg"><span class="w-9 h-9 shrink-0 rounded-xl bg-outrageous-orange text-white inline-flex items-center justify-center"><svg class="w-5 h-5" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 13c0 5-3.5 7.5-7.66 8.95a1 1 0 0 1-.67-.01C7.5 20.5 4 18 4 13V6a1 1 0 0 1 1-1c2 0 4.5-1.2 6.24-2.72a1.17 1.17 0 0 1 1.52 0C14.51 3.81 17 5 19 5a1 1 0 0 1 1 1z" /> <path d="m9 12 2 2 4-4" /></svg></span><span>Recomendación: monitoreo periódico para seguir la evolución geométrica.</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Entregables -->
+    <section class="py-20 bg-ghost-white">
+      <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="max-w-3xl mb-12">
+          <p class="text-sm font-semibold uppercase tracking-widest text-outrageous-orange mb-3">Entregables</p>
+          <h2 class="text-3xl sm:text-4xl font-bold text-gunmetal leading-tight ">Lo que recibes</h2>
+        </div>
+        <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+          <div class="bg-white rounded-2xl p-7 border border-gray-200 hover:border-outrageous-orange hover:shadow-xl transition-all">
+            <span class="w-12 h-12 shrink-0 rounded-xl bg-outrageous-orange text-white inline-flex items-center justify-center"><svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M17.5 19H9a7 7 0 1 1 6.71-9h1.79a4.5 4.5 0 1 1 0 9Z" /></svg></span>
+            <h3 class="text-xl font-semibold text-gunmetal mt-5 mb-2">Nube de puntos registrada</h3>
+            <p class="text-gray-600 leading-relaxed">Limpia, consolidada y georreferenciada, en formatos estándar (E57, LAS, RCP).</p>
+          </div>
+          <div class="bg-white rounded-2xl p-7 border border-gray-200 hover:border-outrageous-orange hover:shadow-xl transition-all">
+            <span class="w-12 h-12 shrink-0 rounded-xl bg-outrageous-orange text-white inline-flex items-center justify-center"><svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z" /> <path d="m3.3 7 8.7 5 8.7-5" /> <path d="M12 22V12" /></svg></span>
+            <h3 class="text-xl font-semibold text-gunmetal mt-5 mb-2">Modelo 3D / As-Built</h3>
+            <p class="text-gray-600 leading-relaxed">Geometría CAD o BIM lista para ingeniería, interferencias y gestión de activos.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-7 border border-gray-200 hover:border-outrageous-orange hover:shadow-xl transition-all">
+            <span class="w-12 h-12 shrink-0 rounded-xl bg-outrageous-orange text-white inline-flex items-center justify-center"><svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M15 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V7Z" /> <path d="M14 2v4a2 2 0 0 0 2 2h4" /> <path d="M10 9H8" /> <path d="M16 13H8" /> <path d="M16 17H8" /></svg></span>
+            <h3 class="text-xl font-semibold text-gunmetal mt-5 mb-2">Informe de control dimensional</h3>
+            <p class="text-gray-600 leading-relaxed">Desviaciones contra tolerancias, conclusiones y recomendaciones de mantención.</p>
+          </div>
+          <div class="bg-white rounded-2xl p-7 border border-gray-200 hover:border-outrageous-orange hover:shadow-xl transition-all">
+            <span class="w-12 h-12 shrink-0 rounded-xl bg-outrageous-orange text-white inline-flex items-center justify-center"><svg class="w-6 h-6" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14.106 5.553a2 2 0 0 0 1.788 0l3.659-1.83A1 1 0 0 1 21 4.619v12.764a1 1 0 0 1-.553.894l-4.553 2.277a2 2 0 0 1-1.788 0l-4.212-2.106a2 2 0 0 0-1.788 0l-3.659 1.83A1 1 0 0 1 3 19.381V6.618a1 1 0 0 1 .553-.894l4.553-2.277a2 2 0 0 1 1.788 0z" /> <path d="M15 5.764v15" /> <path d="M9 3.236v15" /></svg></span>
+            <h3 class="text-xl font-semibold text-gunmetal mt-5 mb-2">Planos y secciones</h3>
+            <p class="text-gray-600 leading-relaxed">Plantas, cortes y elevaciones generados desde la nube, para obra y archivo.</p>
+          </div>
+        </div>
+        <div class="mt-14">
+          <p class="text-sm font-semibold uppercase tracking-widest text-outrageous-orange mb-4">Equipamiento propio</p>
+          <ul class="flex flex-wrap gap-3">
+          <li class="px-4 py-2 rounded-full border text-sm font-medium bg-white text-gunmetal border-gray-200">Láser escáner 3D Leica</li>
+          <li class="px-4 py-2 rounded-full border text-sm font-medium bg-white text-gunmetal border-gray-200">Brazo de medición FARO Edge</li>
+          <li class="px-4 py-2 rounded-full border text-sm font-medium bg-white text-gunmetal border-gray-200">Dron Matrice 200</li>
+          <li class="px-4 py-2 rounded-full border text-sm font-medium bg-white text-gunmetal border-gray-200">Estación total Trimble C5</li>
+          <li class="px-4 py-2 rounded-full border text-sm font-medium bg-white text-gunmetal border-gray-200">GNSS Trimble R12</li>
+          <li class="px-4 py-2 rounded-full border text-sm font-medium bg-white text-gunmetal border-gray-200">Nivel de ingeniero</li>
+          <li class="px-4 py-2 rounded-full border text-sm font-medium bg-white text-gunmetal border-gray-200">Leica Cyclone 360</li>
+          <li class="px-4 py-2 rounded-full border text-sm font-medium bg-white text-gunmetal border-gray-200">Leica Cyclone 3DR</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+
+    <!-- CTA -->
+    <section class="relative bg-gunmetal overflow-hidden py-20">
+      <svg class="absolute inset-0 w-full h-full opacity-10" aria-hidden="true">
+        <defs>
+          <pattern id="grid" width="40" height="40" patternUnits="userSpaceOnUse">
+            <path d="M 40 0 L 0 0 0 40" fill="none" stroke="#f4694d" stroke-width="0.5" />
+          </pattern>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#grid)" />
+      </svg>
+      <div class="relative max-w-3xl mx-auto px-4 text-center">
+        <h2 class="text-3xl sm:text-4xl font-bold text-white leading-tight mb-4">Agendemos una visita técnica</h2>
+        <p class="text-lg text-gray-300 mb-8">Cuéntanos qué equipo o instalación necesitas medir y te proponemos el levantamiento adecuado.</p>
+        <div class="flex flex-col sm:flex-row gap-4 justify-center">
+          <a href="/#contacto" class="bg-outrageous-orange hover:bg-red-500 text-white px-8 py-4 rounded-xl font-semibold text-lg transition-colors">Solicitar visita técnica</a>
+          <a href="mailto:contacto@geowolf.cl" class="border-2 border-white text-white hover:bg-white hover:text-gunmetal px-8 py-4 rounded-xl font-semibold text-lg transition-all">contacto@geowolf.cl</a>
+        </div>
+      </div>
+    </section>
+
+  </main>
+
+  <!-- Footer -->
+  <footer class="bg-gunmetal text-white py-12 border-t border-white/10">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+      <div class="grid grid-cols-1 md:grid-cols-3 gap-8 text-center md:text-left">
+        <div>
+          <p class="text-2xl font-logo mb-3">GEO<span class="text-outrageous-orange">WOLF</span></p>
+          <p class="text-gray-400 text-sm leading-relaxed">Escaneo láser 3D, nube de puntos y control dimensional para minería, puertos e industria.</p>
+        </div>
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-wider text-outrageous-orange mb-3">Soluciones</p>
+          <ul class="space-y-2 text-gray-300 text-sm">
+            <li><a href="/nube-de-puntos/" class="hover:text-white">Escaneo láser 3D y nube de puntos</a></li>
+            <li><a href="/puertos/" class="hover:text-white">Puertos y terminales de graneles</a></li>
+            <li><a href="/#casos" class="hover:text-white">Casos</a></li>
+          </ul>
+        </div>
+        <div>
+          <p class="text-sm font-semibold uppercase tracking-wider text-outrageous-orange mb-3">Contacto</p>
+          <ul class="space-y-2 text-gray-300 text-sm">
+            <li><a href="mailto:contacto@geowolf.cl" class="hover:text-white">contacto@geowolf.cl</a></li>
+            <li><a href="/#contacto" class="hover:text-white">Formulario de contacto</a></li>
+          </ul>
+        </div>
+      </div>
+      <div class="border-t border-gray-700 mt-10 pt-6 text-center">
+        <p class="text-gray-500 text-sm">© <span data-year>2026</span> GEOWOLF. Todos los derechos reservados.</p>
+      </div>
+    </div>
+  </footer>
+
+  <script type="module" src="/src/main.js"></script>
+</body>
+
+</html>
